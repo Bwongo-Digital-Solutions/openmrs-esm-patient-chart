@@ -1,0 +1,52 @@
+name: Package ClinicHIS patient tests app
+
+on:
+  push:
+    branches:
+      - eron-clinichis-lab-print
+    paths:
+      - "packages/esm-patient-tests-app/**"
+      - "packages/esm-patient-common-lib/**"
+      - "package.json"
+      - "yarn.lock"
+      - ".github/workflows/package-clinichis-tests-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clinic-his-patient-tests-package
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - name: Enable Corepack
+        run: corepack enable
+      - name: Install workspace dependencies
+        run: yarn install
+      - name: Build ClinicHIS patient tests app
+        run: yarn workspace @openmrs/esm-patient-tests-app build
+      - name: Create npm tarball
+        run: |
+          mkdir -p artifacts
+          npm pack ./packages/esm-patient-tests-app --pack-destination ./artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eron-esm-patient-tests-app-11.3.0-eron.1
+          path: artifacts/openmrs-esm-patient-tests-app-11.3.0-eron.1.tgz
+          if-no-files-found: error
+      - name: Publish package release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: patient-tests-11.3.0-eron.1
+          name: ClinicHIS Patient Tests App 11.3.0-eron.1
+          files: artifacts/openmrs-esm-patient-tests-app-11.3.0-eron.1.tgz
+          fail_on_unmatched_files: true
