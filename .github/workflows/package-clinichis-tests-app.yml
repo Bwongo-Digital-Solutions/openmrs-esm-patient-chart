@@ -33,7 +33,7 @@ jobs:
       - name: Install workspace dependencies
         run: yarn install
       - name: Build ClinicHIS patient tests app
-        run: yarn workspace @eron/esm-patient-tests-app build
+        run: yarn workspace @openmrs/esm-patient-tests-app build
       - name: Create npm tarball
         run: |
           mkdir -p artifacts
@@ -48,5 +48,5 @@ jobs:
         with:
           tag_name: patient-tests-11.3.0-eron.1
           name: ClinicHIS Patient Tests App 11.3.0-eron.1
-          files: artifacts/eron-esm-patient-tests-app-11.3.0-eron.1.tgz
+          files: artifacts/openmrs-esm-patient-tests-app-11.3.0-eron.1.tgz
           fail_on_unmatched_files: true
