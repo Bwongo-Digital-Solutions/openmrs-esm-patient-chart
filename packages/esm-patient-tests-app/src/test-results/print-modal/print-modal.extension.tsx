@@ -250,7 +250,7 @@ function PrintModal({
 const formatPanelForDisplay = (panel) => {
   const unit = panel?.valueQuantity?.unit;
   const result = [panel.value, unit].filter(Boolean).join(' ');
-  const flag = panel?.interpretation?.display ?? panel?.interpretation?.coding?.[0]?.code ?? '';
+  const flag = panel?.interpretation ?? '';
 
   return {
     id: panel.id,
