@@ -16,7 +16,7 @@ env:
 jobs:
   run_e2e_tests:
     name: Run E2E Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: 📥 Checkout repo
@@ -57,7 +57,13 @@ jobs:
 
       - name: 🛑 Stop dev server
         if: '!cancelled()'
-        run: docker stop $(docker ps -a -q)
+        run: |
+          containers="$(docker ps -aq)"
+          if [ -n "$containers" ]; then
+            docker stop $containers
+          else
+            echo "No Docker containers to stop."
+          fi
 
       - name: 📤 Upload report
         uses: actions/upload-artifact@v4
