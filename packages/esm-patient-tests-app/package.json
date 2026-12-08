@@ -1,5 +1,5 @@
 {
-  "name": "@eron/esm-patient-tests-app",
+  "name": "@openmrs/esm-patient-tests-app",
   "version": "11.3.0-eron.1",
   "license": "MPL-2.0",
   "description": "ClinicHIS-branded OpenMRS patient test results and printing microfrontend",
