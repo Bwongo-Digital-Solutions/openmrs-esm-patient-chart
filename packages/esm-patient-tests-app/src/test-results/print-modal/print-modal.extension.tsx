@@ -45,7 +45,7 @@ function PrintModal({
   const { t } = useTranslation();
   const isTablet = useLayoutType() === 'tablet';
   const session = useSession();
-  const { panels } = usePanelData(patientUuid);
+  const { groupedObservations } = usePanelData(patientUuid);
   const printContainerRef = useRef(null);
   const [selectedFromDate, setSelectedFromDate] = useState(null);
   const [selectedToDate, setSelectedToDate] = useState(null);
@@ -56,13 +56,12 @@ function PrintModal({
   }>({
     externalModuleName: '@openmrs/esm-patient-banner-app',
   });
-  const headerTitle = t('testResults_title', 'Test Results');
-
   const tableHeaders = [
     { key: 'testType', header: 'Test Type' },
     { key: 'date', header: 'Date' },
     { key: 'result', header: 'Result' },
-    { key: 'normalRange', header: 'Normal Range' },
+    { key: 'normalRange', header: 'Reference Range' },
+    { key: 'flag', header: 'Flag' },
   ];
 
   const handlePrint = useReactToPrint({
@@ -104,15 +103,17 @@ function PrintModal({
       const fromDate = dayjs(selectedFromDate).startOf('day');
       const toDate = dayjs(selectedToDate).startOf('day');
 
-      return panels
-        .filter((panel) => {
-          const panelDate = dayjs(panel.effectiveDateTime).startOf('day');
-          return panelDate.isBetween(fromDate, toDate, null, '[]');
+      return Object.values(groupedObservations)
+        .flat()
+        .filter((observation) => {
+          const observationDate = dayjs(observation.effectiveDateTime).startOf('day');
+          return observationDate.isValid() && observationDate.isBetween(fromDate, toDate, null, '[]');
         })
-        .map((panel) => formatPanelForDisplay(panel));
+        .sort((a, b) => Date.parse(a.effectiveDateTime) - Date.parse(b.effectiveDateTime))
+        .map((observation) => formatPanelForDisplay(observation));
     }
     return [];
-  }, [panels, selectedFromDate, selectedToDate]);
+  }, [groupedObservations, selectedFromDate, selectedToDate]);
 
   return (
     <>
@@ -247,12 +248,17 @@ function PrintModal({
 }
 
 const formatPanelForDisplay = (panel) => {
+  const unit = panel?.valueQuantity?.unit;
+  const result = [panel.value, unit].filter(Boolean).join(' ');
+  const flag = panel?.interpretation?.display ?? panel?.interpretation?.coding?.[0]?.code ?? '';
+
   return {
     id: panel.id,
     testType: panel.name,
     date: formatDate(new Date(panel.effectiveDateTime)),
-    result: panel.value,
+    result,
     normalRange: panel?.meta?.range ?? '--',
+    flag,
   };
 };
 
