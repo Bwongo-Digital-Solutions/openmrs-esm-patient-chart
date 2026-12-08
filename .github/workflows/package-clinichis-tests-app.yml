@@ -34,7 +34,6 @@ jobs:
         run: |
           mkdir -p artifacts
           npm pack ./packages/esm-patient-tests-app --pack-destination ./artifacts
-          mv artifacts/eron-esm-patient-tests-app-11.3.0-eron.1.tgz artifacts/eron-esm-patient-tests-app-11.3.0-eron.1.tgz
       - uses: actions/upload-artifact@v4
         with:
           name: eron-esm-patient-tests-app-11.3.0-eron.1
