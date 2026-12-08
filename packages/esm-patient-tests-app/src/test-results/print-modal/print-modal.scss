@@ -112,3 +112,103 @@
   color: colors.$gray-70;
   margin-bottom: layout.$spacing-03;
 }
+
+
+.logo {
+  display: block;
+  width: 150px;
+  max-height: 72px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.facilityName {
+  color: #1976d2;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: layout.$spacing-02;
+}
+
+.reportMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: layout.$spacing-05;
+  border-top: 1px solid colors.$gray-30;
+  border-bottom: 1px solid colors.$gray-30;
+  padding: layout.$spacing-04 0;
+  margin-top: layout.$spacing-05;
+  font-size: 0.8rem;
+}
+
+.reportFooter {
+  margin-top: layout.$spacing-09;
+  break-inside: avoid;
+}
+
+.authorisation {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 76px;
+  border-top: 1px solid colors.$gray-30;
+  padding-top: layout.$spacing-04;
+  font-size: 0.8rem;
+}
+
+.signatureLine {
+  width: 190px;
+  text-align: center;
+  border-top: 1px solid colors.$gray-80;
+  padding-top: layout.$spacing-02;
+}
+
+.contactFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: layout.$spacing-02;
+  border-top: 2px solid #1976d2;
+  margin-top: layout.$spacing-05;
+  padding-top: layout.$spacing-03;
+  color: colors.$gray-80;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media print {
+  .printContainer {
+    margin: 0;
+    color: #161616;
+  }
+
+  .header {
+    border-bottom: 2px solid #1976d2;
+    padding-bottom: layout.$spacing-04;
+  }
+
+  .logo {
+    width: 145px;
+    max-height: 68px;
+  }
+
+  .subheader {
+    color: #161616;
+    padding: layout.$spacing-04 0;
+  }
+
+  .reportMeta,
+  .authorisation,
+  .contactFooter {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .table {
+    width: 100%;
+  }
+
+  .reportFooter {
+    break-inside: avoid;
+  }
+}
