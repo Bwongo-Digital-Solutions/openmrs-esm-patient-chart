@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: clinic-his-patient-tests-package
+  cancel-in-progress: true
+
 jobs:
   package:
     runs-on: ubuntu-latest
